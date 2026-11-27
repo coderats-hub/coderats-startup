@@ -13,12 +13,13 @@ Node 20.9 or later (`.nvmrc`).
 | Command | What |
 |---|---|
 | `npm run dev` | Dev server on http://localhost:3000 |
-| `npm run build` | Static export to `out/` |
+| `npm run build` | Static export to `out/` (needs `SITE_URL`, see Configuration) |
 | `npm start` | Serve `out/` locally (`scripts/serve-out.mjs`, `PORT` env, default 3000) |
 | `npm run lint` | ESLint (Next core-web-vitals + TypeScript) |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Vitest: content rules, trail generator, page structure |
-| `npm run test:e2e` | Playwright + axe against the built site (builds first; first run: `npx playwright install chromium`) |
+| `npm run test:e2e` | Playwright + axe against the built site (builds with `SITE_URL=http://localhost:4173`; first run: `npx playwright install chromium`) |
+| `node scripts/make-og.mjs` | Regenerate `app/opengraph-image.png` after changing the hero claim |
 
 **Gate** (run before every PR; CI runs the same):
 `npm ci && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
@@ -26,39 +27,47 @@ Node 20.9 or later (`.nvmrc`).
 ## Structure
 
 ```
-app/          layout (fonts, metadata, theme script), page, not-found, robots, sitemap, OG image
-components/   one component per section + header, footer, theme toggle, trail, wordmark
-content/      all pt-BR copy: site.ts (sections), founders.ts, changelog.ts
+app/          layout (fonts, metadata, theme script), page, not-found, robots, sitemap, opengraph-image.png
+components/   one component per section + header, footer, theme toggle, belief diagram, trail, wordmark, rich (emphasis)
+content/      all pt-BR copy: site.ts (sections, in page order), ui.ts (metadata, labels, footer, 404), founders.ts
 lib/          trail.ts (seeded evolution series), site-url.ts
 styles/       tokens.css (color/type/space, light + dark), site.css
 tests/        Vitest unit tests
 e2e/          Playwright + axe tests
-scripts/      serve-out.mjs
+scripts/      serve-out.mjs (static server), make-og.mjs (social image)
 ```
 
 ## Editing content
 
-Change text in `content/`, never in components. Each claim carries the spec tag (`decidido`, `proposta`,
-`aberto`); `aberto` items are never rendered. When the site changes in a way visitors notice, add a line
-to `content/changelog.ts` (shown in the footer). `tests/content.test.ts` checks the founders list, the
-product statuses, the commitments block and a denylist of invented claims.
+Change text in `content/`, never in components. Page order: Hero, Crença, Visão, Ecossistema, Jeito CodeRats,
+Manifesto, Pessoas. Inline emphasis uses `*itálico*` and `**negrito**` (rendered by `components/rich.tsx`;
+no other markup). Brand claims carry the spec tag (`decidido`, `proposta`); undecided topics live in `open`
+with `aberto` and are never rendered. Founders' e-mails go in `content/founders.ts` (`email`), shown only
+when set; never invent one.
+
+`tests/content.test.ts` checks the founders and roles, the product addresses, the commitments, a denylist of
+invented claims, that no number appears in the copy, and that emphasis markers are balanced. The OG image
+mirrors the hero; regenerate it with `make-og.mjs` when the hero changes.
 
 ## Themes and motion
 
-Dark is the default. Light comes from `prefers-color-scheme` or the toggle in the header, which cycles
-system → light → dark and stores the choice in `localStorage` (`coderats-theme`); an inline script in
-`<head>` applies it before paint. Motion: the hero strike-through and the trail draw, both off under
-`prefers-reduced-motion`.
+Dark is the default. Light comes from `prefers-color-scheme` or the header toggle, which switches to the
+opposite of the theme on screen and stores the choice in `localStorage` (`coderats-theme`); an inline
+script in `<head>` applies it before paint. Colors: the company is monochrome; product colors (Club violet, Education orange, Enterprise green) mark
+small details only: the struck hero lines, the belief diagram, product rules and dots. Motion: only the hero
+strike-through, off under
+`prefers-reduced-motion`. Under `forced-colors` the strike falls back to `text-decoration: line-through`.
 
 ## Configuration
 
 | Env | Default | Use |
 |---|---|---|
-| `SITE_URL` | `http://localhost:3000` | Absolute URLs in metadata, `robots.txt`, `sitemap.xml`. Set it at build time once the domain is decided. |
+| `SITE_URL` | none in production builds (build fails); `http://localhost:3000` in dev/test | Absolute URLs in metadata, `robots.txt`, `sitemap.xml`. Local check: `SITE_URL=http://localhost:3000 npm run build && npm start`. |
 
 ## Deploy
 
 Not deployed yet. Hosting and domain are open in SPEC-002 (Q1). The output is plain static files in
-`out/`, so any static host works; the host should send `Content-Security-Policy: default-src 'self';
-script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:`,
+`out/`, so any static host works. The export inlines Next's bootstrap scripts and the theme script, so a CSP
+needs `'unsafe-inline'` for scripts (or per-build hashes): `default-src 'self'; script-src 'self'
+'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'`,
 `Referrer-Policy: strict-origin-when-cross-origin` and `X-Content-Type-Options: nosniff`.

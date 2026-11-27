@@ -6,7 +6,7 @@ The CodeRats institutional website. Cross-repo rules live in the workspace `AGEN
 ## Repo rules
 
 1. **Copy is pt-BR and lives only in `content/`.** Components never hold text. Docs, code comments,
-   commits, issues and PRs are in English (workspace hard rule 11).
+   commits, issues and PRs are in English (workspace `AGENTS.md` hard rule 11, coderats-workspace#11).
 2. **Never invent facts.** No customer numbers, achievements, partners, investments, certifications,
    prices or plans. Founders appear with name and role only. `tests/content.test.ts` enforces a denylist;
    extend it, never weaken it.
@@ -16,5 +16,5 @@ The CodeRats institutional website. Cross-repo rules live in the workspace `AGEN
    embeds or third-party requests at runtime (fonts are self-hosted). Adding any needs a spec change.
 5. **Design:** tokens in `styles/tokens.css` only (no raw colors in components); dark is the default
    theme, light must stay WCAG AA; one bold moment (the hero diff), everything else quiet; respect
-   `prefers-reduced-motion`. Use the official wordmark (`components/wordmark.tsx`); no logo redesign.
+   `prefers-reduced-motion` and `forced-colors`. Use the official wordmark (`components/wordmark.tsx`); no logo redesign.
 6. Branches: `feature/<issue>-<slug>` off `main`; Conventional Commits with scope.

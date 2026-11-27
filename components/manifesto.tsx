@@ -1,4 +1,5 @@
 import { manifesto } from '@/content/site';
+import { Rich } from './rich';
 import { Section } from './section';
 
 export function Manifesto() {
@@ -6,12 +7,12 @@ export function Manifesto() {
     <Section id="manifesto" title={manifesto.title}>
       <div className="manifesto">
         {manifesto.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
+          <p key={p}>
+            <Rich text={p} />
+          </p>
         ))}
         <p className="manifesto-closing">
-          {manifesto.closing.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
+          <Rich text={manifesto.closing} />
         </p>
       </div>
     </Section>

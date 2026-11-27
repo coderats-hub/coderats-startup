@@ -1,7 +1,7 @@
 // Minimal static server for the exported site in out/ (local preview and e2e). No dependencies.
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, sep } from 'node:path';
 
 const root = join(process.cwd(), 'out');
 const port = Number(process.env.PORT ?? 3000);
@@ -26,7 +26,7 @@ if (!existsSync(root)) {
 createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
   let path = normalize(join(root, decodeURIComponent(url.pathname)));
-  if (!path.startsWith(root)) {
+  if (path !== root && !path.startsWith(root + sep)) {
     res.writeHead(403).end();
     return;
   }

@@ -1,52 +1,41 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { theme as copy } from '@/content/ui';
 
-type Theme = 'system' | 'light' | 'dark';
-
-const ORDER: Theme[] = ['system', 'light', 'dark'];
-const LABEL: Record<Theme, string> = { system: 'Tema do sistema', light: 'Tema claro', dark: 'Tema escuro' };
+type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'coderats-theme';
 
-function apply(theme: Theme) {
-  const root = document.documentElement;
-  if (theme === 'system') root.removeAttribute('data-theme');
-  else root.setAttribute('data-theme', theme);
+function current(): Theme {
+  const explicit = document.documentElement.getAttribute('data-theme');
+  if (explicit === 'light' || explicit === 'dark') return explicit;
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
-function readStored(): Theme {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored === 'light' || stored === 'dark' ? stored : 'system';
-  } catch {
-    return 'system';
-  }
-}
-
+/** Switches to the opposite of the theme on screen, so every click visibly changes something. */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>('system');
+  const [shown, setShown] = useState<Theme>('dark');
 
   useEffect(() => {
-    // Sync with the value the inline head script already applied before paint.
+    // Read the theme the head script and the OS already applied before paint.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTheme(readStored());
+    setShown(current());
   }, []);
 
-  function next() {
-    const value = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
-    setTheme(value);
-    apply(value);
+  function toggle() {
+    const next: Theme = shown === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    setShown(next);
     try {
-      if (value === 'system') localStorage.removeItem(STORAGE_KEY);
-      else localStorage.setItem(STORAGE_KEY, value);
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Storage can be blocked; the theme still applies for this visit.
     }
   }
 
   return (
-    <button type="button" className="theme-toggle" onClick={next} aria-label={`${LABEL[theme]}. Trocar tema`}>
-      {LABEL[theme]}
+    <button type="button" className="theme-toggle" onClick={toggle}>
+      {shown === 'dark' ? copy.toLight : copy.toDark}
     </button>
   );
 }

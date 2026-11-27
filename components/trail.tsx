@@ -4,14 +4,14 @@ const W = 1000;
 const H = 260;
 const PAD = 12;
 
-export function Trail({ caption }: { caption: string }) {
+export function Trail({ caption, label }: { caption: string; label: string }) {
   const points = trailPoints(W, H, PAD);
   const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x} ${p.y}`).join(' ');
   return (
     <figure className="trail">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Linha de contribuições que sobe, estabiliza, recua e volta a subir">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
         <line className="trail-base" x1={PAD} y1={H - PAD} x2={W - PAD} y2={H - PAD} />
-        <path className="trail-line" d={d} pathLength={1} />
+        <path className="trail-line" d={d} />
         {points.map((p, i) => (
           <circle
             key={`${p.x}-${p.y}`}

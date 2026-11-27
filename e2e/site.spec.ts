@@ -50,22 +50,47 @@ test.describe('AC-8: accessibility in both themes', () => {
   test('reduced motion shows the final state with no running animations', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const names = await page.locator('del, .trail-line').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
+    const names = await page.locator('.diff del').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
     expect(names.every((n) => n === 'none')).toBe(true);
   });
 });
 
-test('the theme toggle cycles system → light → dark and remembers the choice', async ({ page }) => {
+test('the theme toggle switches to the opposite theme and remembers it', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   const toggle = page.locator('.theme-toggle');
-  await expect(toggle).toHaveText('Tema do sistema');
+  await expect(toggle).toHaveText('Usar tema claro');
   await toggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(toggle).toHaveText('Usar tema escuro');
+  await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(toggle).toHaveText('Tema escuro');
+});
+
+test('high-contrast mode keeps a real strike-through on removed lines', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/');
+  const decoration = await page.locator('.diff del').first().evaluate((el) => getComputedStyle(el).textDecorationLine);
+  expect(decoration).toContain('line-through');
+});
+
+test('section navigation is available on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 400, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('.nav a[href="#visao"]')).toBeAttached();
+  await expect(page.locator('.nav a[href="#crenca"]')).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+});
+
+test('social preview image is a PNG with absolute URLs from SITE_URL', async ({ page, request }) => {
+  await page.goto('/');
+  const og = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(og).toMatch(/^http:\/\/localhost:4173\/opengraph-image\.png/);
+  const res = await request.get(new URL(og!).pathname);
+  expect(res.headers()['content-type']).toBe('image/png');
 });
 
 test('the page makes no request outside its own origin', async ({ page }) => {
@@ -81,7 +106,7 @@ test('the page makes no request outside its own origin', async ({ page }) => {
 test('anchor navigation reaches every section', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  for (const id of ['crenca', 'manifesto', 'jeito', 'ecossistema', 'pessoas', 'visao']) {
+  for (const id of ['crenca', 'visao', 'ecossistema', 'jeito', 'manifesto', 'pessoas']) {
     await page.locator(`.nav a[href="#${id}"]`).click();
     await expect(page.locator(`#${id}`)).toBeInViewport();
   }

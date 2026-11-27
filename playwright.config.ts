@@ -8,7 +8,7 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://localhost:${PORT}` },
   webServer: {
-    command: `npm run build && PORT=${PORT} node scripts/serve-out.mjs`,
+    command: `SITE_URL=http://localhost:${PORT} npm run build && PORT=${PORT} node scripts/serve-out.mjs`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

@@ -1,9 +1,12 @@
-// The six founders, exactly as given in the founders' brief (SPEC-002, AC-10). No bios or photos until provided.
-export const founders = [
-  { name: 'Mariana Almeida', role: 'CEO' },
-  { name: 'Gustavo Henrique', role: 'CTO' },
-  { name: 'Felipe Barros', role: 'CPO' },
-  { name: 'Arthur Carvalho', role: 'COO' },
-  { name: 'Matheus Almeida', role: 'Head of Engineering & Platform' },
-  { name: 'Alice Salim', role: 'Head of Growth' },
-] as const;
+// The six founders (SPEC-002, AC-10; roles updated by Mariana on 2026-11-27). No bios or photos.
+// `email` is shown as a contact link once provided; never invent one.
+export type Founder = { name: string; role: string; area: string; email?: string };
+
+export const founders: readonly Founder[] = [
+  { name: 'Mariana Almeida', role: 'CEO', area: 'Direção executiva' },
+  { name: 'Gustavo Henrique', role: 'CTO', area: 'Tecnologia' },
+  { name: 'Felipe Barros', role: 'CPO', area: 'Produto' },
+  { name: 'Arthur Carvalho', role: 'COO', area: 'Operações' },
+  { name: 'Matheus Almeida', role: 'CFO', area: 'Finanças' },
+  { name: 'Alice Salim', role: 'CMO', area: 'Marketing' },
+];

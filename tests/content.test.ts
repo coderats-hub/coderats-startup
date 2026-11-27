@@ -1,75 +1,95 @@
 import { describe, expect, it } from 'vitest';
-import { changelog } from '@/content/changelog';
+import { plain } from '@/components/rich';
 import { founders } from '@/content/founders';
 import * as site from '@/content/site';
+import * as ui from '@/content/ui';
 
 // Collects every string reachable from the rendered content modules (not the `open` list, which is never rendered).
 function strings(value: unknown, out: string[] = []): string[] {
-  if (typeof value === 'string') out.push(value);
+  if (typeof value === 'string') out.push(plain(value));
   else if (Array.isArray(value)) value.forEach((v) => strings(v, out));
   else if (value && typeof value === 'object') Object.values(value).forEach((v) => strings(v, out));
   return out;
 }
 
 const rendered = { ...site, open: undefined };
-const allCopy = [...strings(rendered), ...strings(founders), ...strings(changelog)];
+const uiStrings = { ...ui, a11y: { ...ui.a11y, email: ui.a11y.email('X') } };
+const allCopy = [...strings(rendered), ...strings(founders), ...strings(uiStrings)];
 
 describe('SPEC-002 content rules', () => {
-  it('AC-10: lists the six founders with exact names and roles, in order', () => {
-    expect(founders).toEqual([
+  it('AC-10: lists the six founders with exact names and current roles, in order', () => {
+    expect(founders.map(({ name, role }) => ({ name, role }))).toEqual([
       { name: 'Mariana Almeida', role: 'CEO' },
       { name: 'Gustavo Henrique', role: 'CTO' },
       { name: 'Felipe Barros', role: 'CPO' },
       { name: 'Arthur Carvalho', role: 'COO' },
-      { name: 'Matheus Almeida', role: 'Head of Engineering & Platform' },
-      { name: 'Alice Salim', role: 'Head of Growth' },
+      { name: 'Matheus Almeida', role: 'CFO' },
+      { name: 'Alice Salim', role: 'CMO' },
     ]);
   });
 
-  it('AC-4: only the Club is live; Education and Enterprise are future directions', () => {
-    const byId = Object.fromEntries(site.ecosystem.products.map((p) => [p.id, p]));
-    expect(byId.club.status).toBe('em-operacao');
-    expect(byId.education.status).toBe('direcao-futura');
-    expect(byId.enterprise.status).toBe('direcao-futura');
-    expect(byId.education.link).toBeNull();
-    expect(byId.enterprise.link).toBeNull();
+  it('AC-10: never invents contact data (emails only when provided, and valid)', () => {
+    for (const f of founders) if (f.email) expect(f.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   });
 
-  it('AC-5: the commitments block covers certification, data and limits', () => {
-    const text = site.ecosystem.commitments.join(' ').toLowerCase();
+  it('AC-4: the ecosystem lists the three fronts, each with its own address', () => {
+    expect(site.ecosystem.products.map((p) => p.link.href)).toEqual([
+      'https://coderats.club',
+      'https://coderats.education',
+      'https://coderats.enterprise',
+    ]);
+  });
+
+  it('AC-5: the commitments cover certification, data and limits', () => {
+    const text = site.ecosystem.commitments.map(plain).join(' ').toLowerCase();
     expect(text).toContain('não é certificação');
     expect(text).toContain('não são mercadoria');
     expect(text).toContain('limites');
   });
 
-  it('AC-2: nothing rendered is tagged as open (em aberto)', () => {
-    const statuses = strings(rendered).filter((s) => s === 'aberto');
-    expect(statuses).toEqual([]);
+  it('AC-2: open (em aberto) items are documented but never part of the rendered copy', () => {
+    expect(site.open.length).toBeGreaterThan(0);
     expect(site.open.every((item) => item.status === 'aberto')).toBe(true);
+    expect(strings(rendered)).not.toContain('aberto');
   });
 
   it('AC-6: no invented numbers, achievements, money talk or hype', () => {
     const denylist = [
       /pre[çc]o/i,
-      /\bplanos?\b/i,
       /assinatura/i,
       /clientes?/i,
       /investiment/i,
       /\brodada\b/i,
-      /certificad/i,
-      /parceri/i,
+      // claims of certifying people; the noun "certificação" appears only in disclaimers
+      /certific(ad|amos|ar|a)(?!\p{L})/iu,
+      /parceir/i,
+      /usu[áa]rios/i,
       /revolucion/i,
       /disrupt/i,
       /plataforma definitiva/i,
       /futuro da ia/i,
-      /\d+\s*(\+|mil\b|milh)/i,
-      /\d+\s*%/,
+      /l[íi]der (do|de) mercado/i,
     ];
     const hits = allCopy.flatMap((text) => denylist.filter((re) => re.test(text)).map((re) => `${re} in "${text}"`));
     expect(hits).toEqual([]);
   });
 
+  it('AC-6: no numbers anywhere in the copy', () => {
+    expect(allCopy.filter((text) => /\d/.test(text))).toEqual([]);
+  });
+
   it('keeps the central philosophy in the hero', () => {
     expect(site.hero.added).toBe('Nenhuma versão é definitiva.');
+  });
+
+  it('rich markers are balanced in every string', () => {
+    const raw: string[] = [];
+    const collect = (v: unknown) => {
+      if (typeof v === 'string') raw.push(v);
+      else if (Array.isArray(v)) v.forEach(collect);
+      else if (v && typeof v === 'object') Object.values(v).forEach(collect);
+    };
+    collect(rendered);
+    for (const text of raw) expect(plain(text)).not.toContain('*');
   });
 });

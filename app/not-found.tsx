@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { notFound } from '@/content/ui';
 
 export default function NotFound() {
   return (
     <main className="page hero">
-      <h1 className="statement">Esta página não existe nesta versão do site.</h1>
+      <h1 className="statement">{notFound.title}</h1>
       <p className="hero-lead">
-        <Link href="/">Voltar para o início</Link>
+        <Link href="/">{notFound.back}</Link>
       </p>
     </main>
   );

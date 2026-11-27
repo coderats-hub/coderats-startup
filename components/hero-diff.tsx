@@ -1,4 +1,6 @@
 import { hero } from '@/content/site';
+import { a11y } from '@/content/ui';
+import { Rich } from './rich';
 
 export function HeroDiff() {
   return (
@@ -10,7 +12,7 @@ export function HeroDiff() {
               −
             </span>
             <del>
-              <span className="visually-hidden">Versão anterior: </span>
+              <span className="visually-hidden">{a11y.removedLine}</span>
               {line}
             </del>
           </span>
@@ -19,11 +21,16 @@ export function HeroDiff() {
           <span className="diff-marker" aria-hidden="true">
             +
           </span>
-          <ins>{hero.added}</ins>
+          <ins>
+            <span className="visually-hidden">{a11y.addedLine}</span>
+            {hero.added}
+          </ins>
         </span>
       </h1>
       <div className="hero-follow">
-        <p className="hero-lead">{hero.lead}</p>
+        <p className="hero-lead">
+          <Rich text={hero.lead} />
+        </p>
         <div className="actions">
           {hero.actions.map((action, i) => (
             <a key={action.href} href={action.href} className={`action ${i === 0 ? 'action--primary' : 'action--secondary'}`}>

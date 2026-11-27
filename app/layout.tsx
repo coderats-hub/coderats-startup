@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { themeInitScript } from '@/components/theme-toggle';
+import { meta } from '@/content/ui';
 import { siteUrl } from '@/lib/site-url';
 import '@/styles/site.css';
 
@@ -15,21 +16,18 @@ const mona = localFont({
   display: 'swap',
 });
 
-const description =
-  'A CodeRats estuda e acelera a evolução técnica de quem desenvolve software, a partir de evidências do trabalho real.';
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'CodeRats',
-  description,
+  title: meta.title,
+  description: meta.description,
   openGraph: {
-    title: 'CodeRats. Nenhuma versão é definitiva.',
-    description,
+    title: meta.shareTitle,
+    description: meta.description,
     locale: 'pt_BR',
     type: 'website',
     siteName: 'CodeRats',
   },
-  twitter: { card: 'summary_large_image', title: 'CodeRats. Nenhuma versão é definitiva.', description },
+  twitter: { card: 'summary_large_image', title: meta.shareTitle, description: meta.description },
 };
 
 export const viewport: Viewport = {

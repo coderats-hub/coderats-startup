@@ -1,29 +1,43 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import Home from '@/app/page';
+import { open } from '@/content/site';
 
 describe('home page', () => {
-  it('renders the seven sections in the spec order', () => {
+  it('renders the sections in the agreed order', () => {
     const { container } = render(<Home />);
     const ids = Array.from(container.querySelectorAll('main > section')).map((s) => s.id || 'hero');
-    expect(ids).toEqual(['hero', 'crenca', 'manifesto', 'jeito', 'ecossistema', 'pessoas', 'visao']);
+    expect(ids).toEqual(['hero', 'crenca', 'visao', 'ecossistema', 'jeito', 'manifesto', 'pessoas']);
   });
 
   it('renders the hero as a diff with removed and added lines', () => {
     render(<Home />);
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading.querySelectorAll('del')).toHaveLength(2);
-    expect(within(heading).getByText('Nenhuma versão é definitiva.').tagName).toBe('INS');
+    expect(heading.querySelector('ins')).toHaveTextContent('Nenhuma versão é definitiva.');
   });
 
-  it('shows status labels for every product', () => {
+  it('renders emphasis from content markers', () => {
     render(<Home />);
-    expect(screen.getByText('Em operação')).toBeInTheDocument();
-    expect(screen.getAllByText('Direção futura')).toHaveLength(2);
+    const belief = document.getElementById('crenca')!;
+    expect(belief.querySelector('em')).toHaveTextContent('tudo');
+    expect(belief.querySelector('strong')).toHaveTextContent('pouco');
   });
 
-  it('lists the founders', () => {
+  it('links the three products and lists the founders', () => {
     render(<Home />);
+    const eco = document.getElementById('ecossistema')!;
+    expect(within(eco).getByRole('link', { name: 'coderats.education' })).toHaveAttribute('href', 'https://coderats.education');
     expect(within(screen.getByRole('list', { name: 'Fundadores' })).getAllByRole('listitem')).toHaveLength(6);
+  });
+
+  it('AC-2: never renders open (em aberto) topics', () => {
+    const { container } = render(<Home />);
+    for (const item of open) expect(container.textContent).not.toContain(item.topic);
+  });
+
+  it('shows no draft or version notices', () => {
+    const { container } = render(<Home />);
+    expect(container.textContent).not.toMatch(/rascunho|versões deste site/i);
   });
 });
