@@ -12,7 +12,10 @@ export function People() {
           <li key={f.name} className="founder">
             <span className="founder-name">{f.name}</span>
             <span className="founder-role">
-              {f.role} · {f.area}
+              {f.role} · {f.area} ·{' '}
+              <a href={`https://github.com/${f.github}`} aria-label={a11y.github(f.name, f.github)}>
+                @{f.github}
+              </a>
             </span>
             {f.email ? (
               <a className="founder-email" href={`mailto:${f.email}`} aria-label={a11y.email(f.name)}>

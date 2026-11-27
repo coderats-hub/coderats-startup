@@ -19,6 +19,7 @@ export const a11y = {
   shiftFrom: 'De ',
   shiftTo: 'para ',
   email: (name: string) => `Enviar e-mail para ${name}`,
+  github: (name: string, handle: string) => `GitHub de ${name}: @${handle}`,
 };
 
 export const theme = {
@@ -31,7 +32,7 @@ export const footer = {
   links: [
     { href: 'https://coderats.club', label: 'Club' },
     { href: 'https://coderats.education', label: 'Education' },
-    { href: 'https://coderats.enterprise', label: 'Enterprise' },
+    { href: 'https://coderats.enterprises', label: 'Enterprise' },
     { href: 'https://github.com/coderats-hub', label: 'GitHub' },
   ],
 };

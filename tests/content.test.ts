@@ -13,8 +13,9 @@ function strings(value: unknown, out: string[] = []): string[] {
 }
 
 const rendered = { ...site, open: undefined };
-const uiStrings = { ...ui, a11y: { ...ui.a11y, email: ui.a11y.email('X') } };
-const allCopy = [...strings(rendered), ...strings(founders), ...strings(uiStrings)];
+const uiStrings = { ...ui, a11y: { ...ui.a11y, email: ui.a11y.email('X'), github: ui.a11y.github('X', 'y') } };
+// GitHub handles are identifiers, not copy, so they are left out of the copy checks.
+const allCopy = [...strings(rendered), ...strings(founders.map((f) => ({ name: f.name, role: f.role, area: f.area }))), ...strings(uiStrings)];
 
 describe('SPEC-002 content rules', () => {
   it('AC-10: lists the six founders with exact names and current roles, in order', () => {
@@ -28,6 +29,17 @@ describe('SPEC-002 content rules', () => {
     ]);
   });
 
+  it('AC-10: links each founder to the GitHub handle they gave', () => {
+    expect(Object.fromEntries(founders.map((f) => [f.name, f.github]))).toEqual({
+      'Alice Salim': 'alicesalim',
+      'Arthur Carvalho': 'ArthurCRodrigues',
+      'Felipe Barros': 'nkdwon',
+      'Gustavo Henrique': 'ghrCastro',
+      'Mariana Almeida': 'marialmeida1',
+      'Matheus Almeida': 'matheusrma',
+    });
+  });
+
   it('AC-10: never invents contact data (emails only when provided, and valid)', () => {
     for (const f of founders) if (f.email) expect(f.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   });
@@ -36,7 +48,7 @@ describe('SPEC-002 content rules', () => {
     expect(site.ecosystem.products.map((p) => p.link.href)).toEqual([
       'https://coderats.club',
       'https://coderats.education',
-      'https://coderats.enterprise',
+      'https://coderats.enterprises',
     ]);
   });
 

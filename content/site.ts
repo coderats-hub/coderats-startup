@@ -72,7 +72,7 @@ export const ecosystem = {
       id: 'enterprise',
       name: 'CodeRats Enterprise',
       text: 'Para organizações: desenvolvimento técnico de times e leitura responsável de contribuições.',
-      link: { href: 'https://coderats.enterprise', label: 'coderats.enterprise' },
+      link: { href: 'https://coderats.enterprises', label: 'coderats.enterprises' },
     },
   ],
   commitmentsTitle: 'Os mesmos limites',

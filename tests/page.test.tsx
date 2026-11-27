@@ -28,7 +28,9 @@ describe('home page', () => {
     render(<Home />);
     const eco = document.getElementById('ecossistema')!;
     expect(within(eco).getByRole('link', { name: 'coderats.education' })).toHaveAttribute('href', 'https://coderats.education');
-    expect(within(screen.getByRole('list', { name: 'Fundadores' })).getAllByRole('listitem')).toHaveLength(6);
+    const list = screen.getByRole('list', { name: 'Fundadores' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(list).getByRole('link', { name: /@marialmeida1/ })).toHaveAttribute('href', 'https://github.com/marialmeida1');
   });
 
   it('AC-2: never renders open (em aberto) topics', () => {

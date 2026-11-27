@@ -42,8 +42,8 @@ scripts/      serve-out.mjs (static server), make-og.mjs (social image)
 Change text in `content/`, never in components. Page order: Hero, Crença, Visão, Ecossistema, Jeito CodeRats,
 Manifesto, Pessoas. Inline emphasis uses `*itálico*` and `**negrito**` (rendered by `components/rich.tsx`;
 no other markup). Brand claims carry the spec tag (`decidido`, `proposta`); undecided topics live in `open`
-with `aberto` and are never rendered. Founders' e-mails go in `content/founders.ts` (`email`), shown only
-when set; never invent one.
+with `aberto` and are never rendered. Founders live in `content/founders.ts` with role, area and GitHub handle (linked in the People section);
+an optional `email` is shown only when set; never invent one.
 
 `tests/content.test.ts` checks the founders and roles, the product addresses, the commitments, a denylist of
 invented claims, that no number appears in the copy, and that emphasis markers are balanced. The OG image
