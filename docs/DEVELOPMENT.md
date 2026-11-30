@@ -1,6 +1,6 @@
 # Development
 
-Type: Reference · Scope: coderats-startup · Verified: 2026-11-30 (English default + Portuguese at /pt/, icon theme toggle; first version 2026-11-22, SPEC-002)
+Type: Reference · Scope: coderats-startup · Verified: 2026-11-30 (live on Vercel at about.coderats.club; English default + Portuguese at /pt/, icon theme toggle; first version 2026-11-22, SPEC-002)
 
 ## Stack
 
@@ -71,8 +71,13 @@ strike-through, off under
 
 ## Deploy
 
-Not deployed yet. Hosting and domain are open in SPEC-002 (Q1). The output is plain static files in
-`out/`, so any static host works. The export inlines Next's bootstrap scripts and the theme script, so a CSP
+Hosted on **Vercel** (team `code-rats`, project `coderats-startup`) at **https://about.coderats.club**.
+Every push to `main` deploys production; every PR gets a preview URL. DNS: a CNAME `about` in the
+`coderats.club` zone at Hostinger points to the Vercel target shown in Vercel → Settings → Domains (do not
+touch the zone's other records: they serve coderats.club in production). `SITE_URL=https://about.coderats.club`
+is set for Production in Vercel → Settings → Environment Variables. The output is plain static files in
+`out/`, so any static host would work. Security headers are **not set yet** (workspace known issue); to add
+them, use a `vercel.json` `headers` block with the values below. The export inlines Next's bootstrap scripts and the theme script, so a CSP
 needs `'unsafe-inline'` for scripts (or per-build hashes): `default-src 'self'; script-src 'self'
 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'`,
 `Referrer-Policy: strict-origin-when-cross-origin` and `X-Content-Type-Options: nosniff`.
