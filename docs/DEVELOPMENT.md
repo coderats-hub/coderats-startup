@@ -1,6 +1,6 @@
 # Development
 
-Type: Reference · Scope: coderats-startup · Verified: 2026-11-22 (first version of the site, SPEC-002)
+Type: Reference · Scope: coderats-startup · Verified: 2026-11-30 (SITE_URL resolution on Vercel; first version 2026-11-22, SPEC-002)
 
 ## Stack
 
