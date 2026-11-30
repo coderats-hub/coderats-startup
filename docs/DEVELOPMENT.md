@@ -1,6 +1,6 @@
 # Development
 
-Type: Reference · Scope: coderats-startup · Verified: 2026-11-30 (live on Vercel at about.coderats.club; English default + Portuguese at /pt/, icon theme toggle; first version 2026-11-22, SPEC-002)
+Type: Reference · Scope: coderats-startup · Verified: 2026-11-30 (contact section; live on Vercel at about.coderats.club; English default + Portuguese at /pt/, icon theme toggle; first version 2026-11-22, SPEC-002)
 
 ## Stack
 
@@ -42,7 +42,8 @@ scripts/      serve-out.mjs (static server), make-og.mjs (social image)
 Change text in `content/`, never in components, and always in **both** `en.ts` and `pt.ts` (the shared `Dictionary`
 type makes a missing key fail typecheck; a test checks both have the same structure). English is the default at
 `/`; Portuguese is at `/pt/`. There is no automatic redirect by browser language (static export); the header
-links to the other language. Page order: Hero, Belief, Vision, Ecosystem, The CodeRats way, Manifesto, People. Inline emphasis uses `*itálico*` and `**negrito**` (rendered by `components/rich.tsx`;
+links to the other language. Page order: Hero, Belief, Vision, Ecosystem, The CodeRats way, Manifesto, People, Contact. The company
+contact is `contato@coderats.club` (Contact section and footer, `mailto:` only: no forms). Inline emphasis uses `*itálico*` and `**negrito**` (rendered by `components/rich.tsx`;
 no other markup). Brand claims carry the spec tag (`decidido`, `proposta`); undecided topics live in `open`
 with `aberto` and are never rendered. Founders live in `content/founders.ts` with role and GitHub handle (linked in the People section); the area of each role
 is translated in `people.areas`;
