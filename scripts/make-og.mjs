@@ -11,7 +11,7 @@ const html = `<!doctype html><html><head><style>
 @font-face{font-family:M;src:url(data:font/woff2;base64,${font});font-weight:700}
 body{margin:0;width:1200px;height:630px;background:#000;color:#f2f2f0;font-family:M;display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box}
 .a{font-size:76px;font-weight:700;letter-spacing:-.045em;line-height:1.02}
-.a em{font-style:italic}.w{margin-top:56px;font-size:28px;color:#b3b3ae}
+.a em{font-style:italic;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}.w{margin-top:56px;font-size:28px;color:#b3b3ae}
 </style></head><body>
 <div class="a">Trabalho real vira <em>evidência</em>.<br>Evidência vira <em>evolução</em>.</div>
 <div class="w">CodeRats</div></body></html>`;

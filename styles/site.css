@@ -227,6 +227,10 @@ strong {
 .hero-title em {
   font-style: italic;
   font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: auto;
 }
 
 .hero-lead {
