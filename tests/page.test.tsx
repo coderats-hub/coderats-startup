@@ -10,11 +10,16 @@ describe('home page', () => {
     expect(ids).toEqual(['hero', 'crenca', 'visao', 'ecossistema', 'jeito', 'manifesto', 'pessoas']);
   });
 
-  it('renders the hero as a diff with removed and added lines', () => {
+  it('renders the hero headline with emphasis on evidence and evolution', () => {
     render(<Home />);
     const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading.querySelectorAll('del')).toHaveLength(2);
-    expect(heading.querySelector('ins')).toHaveTextContent('Nenhuma versão é definitiva.');
+    expect(heading).toHaveTextContent('Trabalho real vira evidência.Evidência vira evolução.');
+    expect(Array.from(heading.querySelectorAll('em')).map((em) => em.textContent)).toEqual(['evidência', 'evolução']);
+  });
+
+  it('no longer uses the old motto anywhere', () => {
+    const { container } = render(<Home />);
+    expect(container.textContent).not.toMatch(/nenhuma versão|versão final/i);
   });
 
   it('renders emphasis from content markers', () => {

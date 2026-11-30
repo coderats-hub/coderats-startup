@@ -17,9 +17,8 @@ export const nav = [
 
 export const hero = {
   status: 'decidido' as Status,
-  removed: ['Esta é a versão final.', 'Esta é a melhor versão.'],
-  added: 'Nenhuma versão é definitiva.',
-  lead: 'Estudamos e aceleramos a evolução técnica de quem desenvolve software, a partir de *evidências do trabalho real*.',
+  title: ['Trabalho real vira *evidência*.', 'Evidência vira *evolução*.'],
+  lead: 'A CodeRats estuda e acelera a evolução técnica de quem desenvolve software.',
   actions: [
     { href: '#crenca', label: 'Conhecer a CodeRats' },
     { href: '#ecossistema', label: 'Ver o ecossistema' },
@@ -86,7 +85,6 @@ export const ecosystem = {
 
 export const way = {
   title: 'Jeito CodeRats',
-  philosophy: 'Nenhuma versão é definitiva. *Toda versão tem valor.*',
   values: [
     { status: 'proposta' as Status, name: 'Dúvida com método', mantra: 'Questione até as nossas certezas.' },
     { status: 'proposta' as Status, name: 'Coragem com rigor', mantra: 'Nem toda tentativa precisa funcionar. Toda tentativa precisa ensinar.' },
@@ -105,7 +103,6 @@ export const manifesto = {
     'O trabalho real deixa evidências. Lidas com rigor, elas mostram práticas, decisões e caminhos de crescimento. *Nenhuma nota resume uma pessoa.*',
     'Evoluir inclui pausar, revisar e tentar outra vez. Uma tentativa que ensina não fracassou.',
   ],
-  closing: 'Esta é a nossa versão atual. **Nenhuma versão é definitiva.**',
 };
 
 export const people = {

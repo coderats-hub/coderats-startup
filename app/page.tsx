@@ -1,6 +1,6 @@
 import { Belief } from '@/components/belief';
 import { Ecosystem } from '@/components/ecosystem';
-import { HeroDiff } from '@/components/hero-diff';
+import { Hero } from '@/components/hero';
 import { Manifesto } from '@/components/manifesto';
 import { People } from '@/components/people';
 import { SiteFooter } from '@/components/site-footer';
@@ -17,7 +17,7 @@ export default function Home() {
       </a>
       <SiteHeader />
       <main id="conteudo">
-        <HeroDiff />
+        <Hero />
         <Belief />
         <Vision />
         <Ecosystem />

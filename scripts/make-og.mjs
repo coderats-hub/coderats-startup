@@ -1,4 +1,4 @@
-// Regenerates app/opengraph-image.png (1200×630) with Mona Sans. Run after changing the hero claim:
+// Regenerates app/opengraph-image.png (1200×630) with Mona Sans. Run after changing the hero headline:
 //   node scripts/make-og.mjs
 // The text mirrors content/site.ts → hero. Requires `npx playwright install chromium`.
 import { chromium } from '@playwright/test';
@@ -10,12 +10,10 @@ const html = `<!doctype html><html><head><style>
 @font-face{font-family:M;src:url(data:font/woff2;base64,${regular});font-weight:400}
 @font-face{font-family:M;src:url(data:font/woff2;base64,${font});font-weight:700}
 body{margin:0;width:1200px;height:630px;background:#000;color:#f2f2f0;font-family:M;display:flex;flex-direction:column;justify-content:center;padding:0 96px;box-sizing:border-box}
-.r{font-size:34px;color:#aa76f9;display:flex;gap:28px}.r s{text-decoration-thickness:2px}
-.a{font-size:96px;font-weight:700;letter-spacing:-.045em;line-height:1;display:flex;gap:24px;margin-top:28px}
-.a span{font-weight:400;color:#8c8c88}.w{margin-top:56px;font-size:28px;color:#b3b3ae}
+.a{font-size:92px;font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.a em{font-style:italic}.e{color:#ff9a4d}.v{color:#56e498}.w{margin-top:56px;font-size:28px;color:#b3b3ae}
 </style></head><body>
-<div class="r"><span>−</span><s>Esta é a versão final.</s></div>
-<div class="a"><span>+</span><div>Nenhuma versão<br>é definitiva.</div></div>
+<div class="a">Trabalho real vira <em class="e">evidência</em>.<br>Evidência vira <em class="v">evolução</em>.</div>
 <div class="w">CodeRats</div></body></html>`;
 
 const browser = await chromium.launch();

@@ -15,6 +15,6 @@ The CodeRats institutional website. Cross-repo rules live in the workspace `AGEN
 4. **Static and private by default.** `output: 'export'`; no backend, cookies, analytics, forms,
    embeds or third-party requests at runtime (fonts are self-hosted). Adding any needs a spec change.
 5. **Design:** tokens in `styles/tokens.css` only (no raw colors in components); dark is the default
-   theme, light must stay WCAG AA; one bold moment (the hero diff), everything else quiet; respect
+   theme, light must stay WCAG AA; one bold moment (the hero headline), everything else quiet; respect
    `prefers-reduced-motion` and `forced-colors`. Use the official wordmark (`components/wordmark.tsx`); no logo redesign.
 6. Branches: `feature/<issue>-<slug>` off `main`; Conventional Commits with scope.

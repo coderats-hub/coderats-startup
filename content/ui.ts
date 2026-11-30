@@ -4,15 +4,13 @@ export const meta = {
   title: 'CodeRats',
   description:
     'A CodeRats estuda e acelera a evolução técnica de quem desenvolve software, a partir de evidências do trabalho real.',
-  shareTitle: 'CodeRats. Nenhuma versão é definitiva.',
+  shareTitle: 'CodeRats. Trabalho real vira evidência.',
 };
 
 export const a11y = {
   skipLink: 'Pular para o conteúdo',
   home: 'CodeRats, início da página',
   sections: 'Seções',
-  removedLine: 'Versão anterior: ',
-  addedLine: 'Versão atual: ',
   steps: 'Do registro à evolução',
   founders: 'Fundadores',
   shifts: 'O que queremos mudar',

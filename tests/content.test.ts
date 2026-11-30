@@ -90,8 +90,8 @@ describe('SPEC-002 content rules', () => {
     expect(allCopy.filter((text) => /\d/.test(text))).toEqual([]);
   });
 
-  it('keeps the central philosophy in the hero', () => {
-    expect(site.hero.added).toBe('Nenhuma versão é definitiva.');
+  it('the hero says what the company does: real work, evidence, evolution', () => {
+    expect(site.hero.title.map(plain)).toEqual(['Trabalho real vira evidência.', 'Evidência vira evolução.']);
   });
 
   it('rich markers are balanced in every string', () => {

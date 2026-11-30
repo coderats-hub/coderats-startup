@@ -11,9 +11,6 @@ export function Manifesto() {
             <Rich text={p} />
           </p>
         ))}
-        <p className="manifesto-closing">
-          <Rich text={manifesto.closing} />
-        </p>
       </div>
     </Section>
   );

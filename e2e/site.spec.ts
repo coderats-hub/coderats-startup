@@ -6,12 +6,12 @@ const viewports = [
   { name: 'phone', width: 400, height: 800 },
 ];
 
-test.describe('AC-3: the hero claim is visible without scrolling', () => {
+test.describe('AC-3: the hero headline is visible without scrolling', () => {
   for (const vp of viewports) {
     test(`at ${vp.name} width`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
-      const claim = page.getByText('Nenhuma versão é definitiva.').first();
+      const claim = page.getByRole('heading', { level: 1 });
       await expect(claim).toBeInViewport({ ratio: 1 });
     });
   }
@@ -20,7 +20,7 @@ test.describe('AC-3: the hero claim is visible without scrolling', () => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 400, height: 800 } });
     const page = await context.newPage();
     await page.goto('/');
-    await expect(page.getByText('Nenhuma versão é definitiva.').first()).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
     await expect(page.locator('#pessoas')).toContainText('Alice Salim');
     await context.close();
   });
@@ -47,11 +47,11 @@ test.describe('AC-8: accessibility in both themes', () => {
     expect(outline).not.toBe('none');
   });
 
-  test('reduced motion shows the final state with no running animations', async ({ page }) => {
+  test('reduced motion leaves no running animations on the page', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const names = await page.locator('.diff del').evaluateAll((els) => els.map((el) => getComputedStyle(el).animationName));
-    expect(names.every((n) => n === 'none')).toBe(true);
+    const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
+    expect(running).toBe(0);
   });
 });
 
@@ -67,13 +67,6 @@ test('the theme toggle switches to the opposite theme and remembers it', async (
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await toggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-});
-
-test('high-contrast mode keeps a real strike-through on removed lines', async ({ page }) => {
-  await page.emulateMedia({ forcedColors: 'active' });
-  await page.goto('/');
-  const decoration = await page.locator('.diff del').first().evaluate((el) => getComputedStyle(el).textDecorationLine);
-  expect(decoration).toContain('line-through');
 });
 
 test('section navigation is available on phones', async ({ page }) => {
