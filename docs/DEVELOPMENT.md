@@ -1,6 +1,6 @@
 # Development
 
-Type: Reference · Scope: coderats-startup · Verified: 2026-11-22 (first version of the site, SPEC-002)
+Type: Reference · Scope: coderats-startup · Verified: 2026-11-30 (SITE_URL resolution on Vercel; first version 2026-11-22, SPEC-002)
 
 ## Stack
 
@@ -13,7 +13,7 @@ Node 20.9 or later (`.nvmrc`).
 | Command | What |
 |---|---|
 | `npm run dev` | Dev server on http://localhost:3000 |
-| `npm run build` | Static export to `out/` (needs `SITE_URL`, see Configuration) |
+| `npm run build` | Static export to `out/` (needs `SITE_URL` outside Vercel, see Configuration) |
 | `npm start` | Serve `out/` locally (`scripts/serve-out.mjs`, `PORT` env, default 3000) |
 | `npm run lint` | ESLint (Next core-web-vitals + TypeScript) |
 | `npm run typecheck` | `tsc --noEmit` |
@@ -62,7 +62,7 @@ strike-through, off under
 
 | Env | Default | Use |
 |---|---|---|
-| `SITE_URL` | none in production builds (build fails); `http://localhost:3000` in dev/test | Absolute URLs in metadata, `robots.txt`, `sitemap.xml`. Local check: `SITE_URL=http://localhost:3000 npm run build && npm start`. |
+| `SITE_URL` | On Vercel: `https://$VERCEL_PROJECT_PRODUCTION_URL` in production, `https://$VERCEL_URL` in previews. Elsewhere, a production build without it fails. `http://localhost:3000` in dev/test | Absolute URLs in metadata, `robots.txt`, `sitemap.xml` (`lib/site-url.ts`). `SITE_URL` always wins, so set it once the final domain is attached if Vercel's production domain is not the one to advertise. Local check: `SITE_URL=http://localhost:3000 npm run build && npm start`. |
 
 ## Deploy
 
