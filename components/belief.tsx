@@ -1,12 +1,12 @@
-import { belief } from '@/content/site';
-import { a11y } from '@/content/ui';
+import type { Dictionary } from '@/content';
 import { BeliefDiagram } from './belief-diagram';
 import { Rich } from './rich';
 import { Section } from './section';
 
-export function Belief() {
+export function Belief({ t }: { t: Dictionary }) {
+  const { belief, a11y } = t;
   return (
-    <Section id="crenca" title={belief.title}>
+    <Section id="belief" title={belief.title}>
       <p className="statement statement--wide">
         <Rich text={belief.statement} />
       </p>

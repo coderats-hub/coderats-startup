@@ -1,12 +1,12 @@
-import { vision } from '@/content/site';
-import { a11y } from '@/content/ui';
+import type { Dictionary } from '@/content';
 import { Rich } from './rich';
 import { Section } from './section';
 import { Trail } from './trail';
 
-export function Vision() {
+export function Vision({ t }: { t: Dictionary }) {
+  const { vision, a11y } = t;
   return (
-    <Section id="visao" title={vision.title}>
+    <Section id="vision" title={vision.title}>
       <p className="vision-statement">
         <Rich text={vision.statement} />
       </p>

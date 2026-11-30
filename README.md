@@ -1,7 +1,7 @@
 # CodeRats
 
 Institutional website of CodeRats: the company's beliefs, manifesto, culture, ecosystem, people and vision.
-Static Next.js site, copy in pt-BR. It is not a sales page for CodeRats Club (https://coderats.club).
+Static Next.js site in English (default, `/`) and Portuguese (`/pt/`). It is not a sales page for CodeRats Club (https://coderats.club).
 
 - Spec: SPEC-002 in `coderats-hub/coderats-workspace` (`specs/002-institutional-identity/`)
 - Brand direction (values, voice, mantras): workspace `docs/product/brand.md`

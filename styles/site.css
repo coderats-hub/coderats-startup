@@ -164,6 +164,7 @@ strong {
 }
 
 .nav a,
+.lang-switch,
 .theme-toggle {
   color: var(--muted);
   font-size: var(--text-sm);
@@ -171,17 +172,69 @@ strong {
 }
 
 .nav a:hover,
+.lang-switch:hover,
 .theme-toggle:hover {
   color: var(--fg);
 }
 
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lang-switch {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .theme-toggle {
   appearance: none;
-  padding: 0.25rem 0;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
   border: 0;
   background: none;
-  font-family: inherit;
   cursor: pointer;
+}
+
+.theme-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sun in dark (switches to light), moon in light. Follows the OS until the visitor picks a theme. */
+.theme-icon--moon {
+  display: none;
+}
+
+:root[data-theme='light'] .theme-icon--sun {
+  display: none;
+}
+
+:root[data-theme='light'] .theme-icon--moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .theme-icon--sun {
+    display: none;
+  }
+
+  :root:not([data-theme='dark']) .theme-icon--moon {
+    display: block;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -205,7 +258,7 @@ strong {
     justify-self: end;
   }
 
-  .theme-toggle {
+  .header-tools {
     grid-area: theme;
   }
 }

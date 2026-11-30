@@ -1,9 +1,10 @@
-import { way } from '@/content/site';
+import type { Dictionary } from '@/content';
 import { Section } from './section';
 
-export function Values() {
+export function Values({ t }: { t: Dictionary }) {
+  const { way } = t;
   return (
-    <Section id="jeito" title={way.title}>
+    <Section id="way" title={way.title}>
       <ul className="values">
         {way.values.map((value) => (
           <li key={value.name} className="value">
