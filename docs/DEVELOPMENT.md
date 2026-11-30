@@ -21,7 +21,7 @@ Node 20.9 or later (`.nvmrc`).
 | `npm run test:e2e` | Playwright + axe against the built site (builds with `SITE_URL=http://localhost:4173`; first run: `npx playwright install chromium`) |
 | `node scripts/make-og.mjs` | Regenerate `app/opengraph-image.png` after changing the hero claim |
 
-**Gate** (run before every PR; CI runs the same):
+**Gate** (run locally before every PR; there is no CI, as the organization has no GitHub Actions quota):
 `npm ci && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e`
 
 ## Structure
