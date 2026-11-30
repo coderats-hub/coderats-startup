@@ -31,6 +31,7 @@ export const pt: Dictionary = {
     { href: '#way', label: 'Jeito CodeRats' },
     { href: '#manifesto', label: 'Manifesto' },
     { href: '#people', label: 'Pessoas' },
+    { href: '#contact', label: 'Contato' },
   ],
   hero: {
     status: 'decidido',
@@ -128,12 +129,21 @@ export const pt: Dictionary = {
       CMO: 'Marketing',
     },
   },
+  contact: {
+    title: 'Contato',
+    statement: 'Quer levar a CodeRats para o seu *time* ou para a sua *sala de aula*? **Vamos conversar.**',
+    topicsLabel: 'Com quem conversamos',
+    topics: ['Organizações e times de engenharia', 'Escolas, universidades e bootcamps', 'Imprensa e eventos'],
+    email: 'contato@coderats.club',
+    action: 'Enviar e-mail',
+  },
   footer: {
     links: [
       { href: 'https://coderats.club', label: 'Club' },
       { href: 'https://coderats.education', label: 'Education' },
       { href: 'https://coderats.enterprises', label: 'Enterprise' },
       { href: 'https://github.com/coderats-hub', label: 'GitHub' },
+      { href: 'mailto:contato@coderats.club', label: 'contato@coderats.club' },
     ],
   },
   notFound: { title: 'Esta página não existe.', back: 'Voltar para o início' },

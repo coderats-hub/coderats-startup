@@ -71,9 +71,17 @@ describe('SPEC-002 content rules', () => {
       commitments: t.ecosystem.commitments.length,
       values: t.way.values.map((v) => v.status),
       paragraphs: t.manifesto.paragraphs.length,
+      contact: [t.contact.topics.length, t.contact.email],
       footer: t.footer.links.map((l) => l.href),
     });
     expect(shape(en)).toEqual(shape(pt));
+  });
+
+  it('the company contact is contato@coderats.club everywhere', () => {
+    for (const t of [en, pt]) {
+      expect(t.contact.email).toBe('contato@coderats.club');
+      expect(t.footer.links.map((l) => l.href)).toContain('mailto:contato@coderats.club');
+    }
   });
 
   it('AC-4: the ecosystem lists the three fronts, each with its own address', () => {

@@ -48,6 +48,7 @@ export type Dictionary = {
   };
   way: { title: string; values: { status: Status; name: string; mantra: string }[] };
   manifesto: { title: string; status: Status; paragraphs: string[] };
+  contact: { title: string; statement: string; topics: string[]; email: string; action: string; topicsLabel: string };
   people: { title: string; intro: string; areas: Record<'CEO' | 'CTO' | 'CPO' | 'COO' | 'CFO' | 'CMO', string> };
   footer: { links: Link[] };
   notFound: { title: string; back: string };

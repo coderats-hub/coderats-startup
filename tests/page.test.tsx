@@ -7,7 +7,7 @@ describe('home page', () => {
   it('renders the sections in the agreed order', () => {
     const { container } = render(<Home locale="en" />);
     const ids = Array.from(container.querySelectorAll('main > section')).map((s) => s.id || 'hero');
-    expect(ids).toEqual(['hero', 'belief', 'vision', 'ecosystem', 'way', 'manifesto', 'people']);
+    expect(ids).toEqual(['hero', 'belief', 'vision', 'ecosystem', 'way', 'manifesto', 'people', 'contact']);
   });
 
   it('renders the English hero headline with emphasis on evidence and evolution', () => {
@@ -62,6 +62,17 @@ describe('home page', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(6);
     expect(list).toHaveTextContent('CEO · Executive leadership · @marialmeida1');
     expect(within(list).getByRole('link', { name: /@marialmeida1/ })).toHaveAttribute('href', 'https://github.com/marialmeida1');
+  });
+
+  it('the contact section links to the company address in both languages', () => {
+    for (const [locale, action] of [['en', 'Email us'], ['pt', 'Enviar e-mail']] as const) {
+      const { unmount } = render(<Home locale={locale} />);
+      const contact = document.getElementById('contact')!;
+      expect(within(contact).getByRole('link', { name: action })).toHaveAttribute('href', 'mailto:contato@coderats.club');
+      expect(within(contact).getByRole('link', { name: 'contato@coderats.club' })).toHaveAttribute('href', 'mailto:contato@coderats.club');
+      expect(screen.getByRole('navigation').querySelector('a[href="#contact"]')).not.toBeNull();
+      unmount();
+    }
   });
 
   it('AC-2: never renders open (em aberto) topics', () => {

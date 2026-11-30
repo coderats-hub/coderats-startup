@@ -1,5 +1,6 @@
 import { type Locale, getDictionary } from '@/content';
 import { Belief } from './belief';
+import { Contact } from './contact';
 import { Ecosystem } from './ecosystem';
 import { Hero } from './hero';
 import { Manifesto } from './manifesto';
@@ -26,6 +27,7 @@ export function Home({ locale }: { locale: Locale }) {
         <Values t={t} />
         <Manifesto t={t} />
         <People t={t} />
+        <Contact t={t} />
       </main>
       <SiteFooter t={t} />
     </div>

@@ -132,7 +132,7 @@ test('the page makes no request outside its own origin', async ({ page }) => {
 test('anchor navigation reaches every section', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  for (const id of ['belief', 'vision', 'ecosystem', 'way', 'manifesto', 'people']) {
+  for (const id of ['belief', 'vision', 'ecosystem', 'way', 'manifesto', 'people', 'contact']) {
     await page.locator(`.nav a[href="#${id}"]`).click();
     await expect(page.locator(`#${id}`)).toBeInViewport();
   }
