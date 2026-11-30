@@ -131,7 +131,7 @@ export const en: Dictionary = {
     title: 'Contact',
     statement: 'Want to bring CodeRats to your *team* or your *classroom*? **Let’s talk.**',
     topicsLabel: 'Who we talk to',
-    topics: ['Organizations and engineering teams', 'Schools, universities and bootcamps', 'Press and events'],
+    topics: ['Organizations and engineering teams', 'Schools and universities', 'Bootcamps and communities'],
     email: 'contato@coderats.club',
     action: 'Email us',
   },

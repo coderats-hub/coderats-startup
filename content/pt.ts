@@ -133,7 +133,7 @@ export const pt: Dictionary = {
     title: 'Contato',
     statement: 'Quer levar a CodeRats para o seu *time* ou para a sua *sala de aula*? **Vamos conversar.**',
     topicsLabel: 'Com quem conversamos',
-    topics: ['Organizações e times de engenharia', 'Escolas, universidades e bootcamps', 'Imprensa e eventos'],
+    topics: ['Organizações e times de engenharia', 'Escolas e universidades', 'Bootcamps e comunidades'],
     email: 'contato@coderats.club',
     action: 'Enviar e-mail',
   },
