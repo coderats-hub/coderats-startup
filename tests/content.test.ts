@@ -43,7 +43,7 @@ describe('SPEC-002 content rules', () => {
       'Felipe Barros': 'nkdwon',
       'Gustavo Henrique': 'ghrCastro',
       'Mariana Almeida': 'marialmeida1',
-      'Matheus Almeida': 'matheusrma',
+      'Matheus Almeida': 'matheusmra',
     });
   });
 

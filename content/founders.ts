@@ -9,6 +9,6 @@ export const founders: readonly Founder[] = [
   { name: 'Gustavo Henrique', role: 'CTO', github: 'ghrCastro' },
   { name: 'Felipe Barros', role: 'CPO', github: 'nkdwon' },
   { name: 'Arthur Carvalho', role: 'COO', github: 'ArthurCRodrigues' },
-  { name: 'Matheus Almeida', role: 'CFO', github: 'matheusrma' },
+  { name: 'Matheus Almeida', role: 'CFO', github: 'matheusmra' },
   { name: 'Alice Salim', role: 'CMO', github: 'alicesalim' },
 ];
