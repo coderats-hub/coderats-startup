@@ -1,7 +1,8 @@
-import { hero } from '@/content/site';
+import type { Dictionary } from '@/content';
 import { Rich } from './rich';
 
-export function Hero() {
+export function Hero({ t }: { t: Dictionary }) {
+  const { hero } = t;
   return (
     <section className="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero-title">

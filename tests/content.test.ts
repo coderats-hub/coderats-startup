@@ -1,21 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import { plain } from '@/components/rich';
+import { type Dictionary, getDictionary, locales, open } from '@/content';
+import { en } from '@/content/en';
 import { founders } from '@/content/founders';
-import * as site from '@/content/site';
-import * as ui from '@/content/ui';
+import { pt } from '@/content/pt';
 
-// Collects every string reachable from the rendered content modules (not the `open` list, which is never rendered).
+// Every string a visitor can read in one language (functions called with sample values).
 function strings(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') out.push(plain(value));
+  else if (typeof value === 'function') out.push(plain(String(value('X', 'y'))));
   else if (Array.isArray(value)) value.forEach((v) => strings(v, out));
   else if (value && typeof value === 'object') Object.values(value).forEach((v) => strings(v, out));
   return out;
 }
 
-const rendered = { ...site, open: undefined };
-const uiStrings = { ...ui, a11y: { ...ui.a11y, email: ui.a11y.email('X'), github: ui.a11y.github('X', 'y') } };
+function rawStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((v) => rawStrings(v, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => rawStrings(v, out));
+  return out;
+}
+
 // GitHub handles are identifiers, not copy, so they are left out of the copy checks.
-const allCopy = [...strings(rendered), ...strings(founders.map((f) => ({ name: f.name, role: f.role, area: f.area }))), ...strings(uiStrings)];
+const copyOf = (t: Dictionary) => [...strings(t), ...founders.map((f) => f.name), ...founders.map((f) => f.role)];
 
 describe('SPEC-002 content rules', () => {
   it('AC-10: lists the six founders with exact names and current roles, in order', () => {
@@ -44,28 +51,53 @@ describe('SPEC-002 content rules', () => {
     for (const f of founders) if (f.email) expect(f.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   });
 
+  it('AC-2: open (em aberto) items are documented but never part of any language', () => {
+    expect(open.length).toBeGreaterThan(0);
+    expect(open.every((item) => item.status === 'aberto')).toBe(true);
+    for (const locale of locales) {
+      const copy = copyOf(getDictionary(locale)).join(' ');
+      for (const item of open) expect(copy).not.toContain(item.topic);
+    }
+  });
+
+  it('English is the default and keeps the same structure as Portuguese', () => {
+    expect(locales[0]).toBe('en');
+    const shape = (t: Dictionary) => ({
+      nav: t.nav.map((n) => n.href),
+      hero: t.hero.title.length,
+      steps: t.belief.steps.map((s) => s.id),
+      shifts: t.vision.shifts.length,
+      products: t.ecosystem.products.map((p) => [p.id, p.link.href]),
+      commitments: t.ecosystem.commitments.length,
+      values: t.way.values.map((v) => v.status),
+      paragraphs: t.manifesto.paragraphs.length,
+      footer: t.footer.links.map((l) => l.href),
+    });
+    expect(shape(en)).toEqual(shape(pt));
+  });
+
   it('AC-4: the ecosystem lists the three fronts, each with its own address', () => {
-    expect(site.ecosystem.products.map((p) => p.link.href)).toEqual([
-      'https://coderats.club',
-      'https://coderats.education',
-      'https://coderats.enterprises',
-    ]);
+    for (const t of [en, pt]) {
+      expect(t.ecosystem.products.map((p) => p.link.href)).toEqual([
+        'https://coderats.club',
+        'https://coderats.education',
+        'https://coderats.enterprises',
+      ]);
+    }
   });
 
-  it('AC-5: the commitments cover certification, data and limits', () => {
-    const text = site.ecosystem.commitments.map(plain).join(' ').toLowerCase();
-    expect(text).toContain('não é certificação');
-    expect(text).toContain('não são mercadoria');
-    expect(text).toContain('limites');
+  it('AC-5: the commitments cover certification, data and limits, in both languages', () => {
+    const ptText = pt.ecosystem.commitments.map(plain).join(' ').toLowerCase();
+    expect(ptText).toContain('não é certificação');
+    expect(ptText).toContain('não são mercadoria');
+    expect(ptText).toContain('limites');
+    const enText = en.ecosystem.commitments.map(plain).join(' ').toLowerCase();
+    expect(enText).toContain('is not a certification');
+    expect(enText).toContain('is not a commodity');
+    expect(enText).toContain('limits');
   });
 
-  it('AC-2: open (em aberto) items are documented but never part of the rendered copy', () => {
-    expect(site.open.length).toBeGreaterThan(0);
-    expect(site.open.every((item) => item.status === 'aberto')).toBe(true);
-    expect(strings(rendered)).not.toContain('aberto');
-  });
-
-  it('AC-6: no invented numbers, achievements, money talk or hype', () => {
+  it('AC-6: no invented numbers, achievements, money talk or hype (Portuguese)', () => {
     const denylist = [
       /pre[çc]o/i,
       /assinatura/i,
@@ -82,26 +114,43 @@ describe('SPEC-002 content rules', () => {
       /futuro da ia/i,
       /l[íi]der (do|de) mercado/i,
     ];
-    const hits = allCopy.flatMap((text) => denylist.filter((re) => re.test(text)).map((re) => `${re} in "${text}"`));
+    const hits = copyOf(pt).flatMap((text) => denylist.filter((re) => re.test(text)).map((re) => `${re} in "${text}"`));
+    expect(hits).toEqual([]);
+  });
+
+  it('AC-6: no invented numbers, achievements, money talk or hype (English)', () => {
+    const denylist = [
+      /pric(e|ing)/i,
+      /subscri/i,
+      /customers?/i,
+      /clients?/i,
+      /invest/i,
+      /funding|\bround\b/i,
+      // claims of certifying people; the noun "certification" appears only in disclaimers
+      /certif(y|ied|ies)/i,
+      /partners?/i,
+      /\busers\b/i,
+      /revolution/i,
+      /disrupt/i,
+      /ultimate platform/i,
+      /future of ai/i,
+      /market leader/i,
+      /world[- ]class/i,
+    ];
+    const hits = copyOf(en).flatMap((text) => denylist.filter((re) => re.test(text)).map((re) => `${re} in "${text}"`));
     expect(hits).toEqual([]);
   });
 
   it('AC-6: no numbers anywhere in the copy', () => {
-    expect(allCopy.filter((text) => /\d/.test(text))).toEqual([]);
+    for (const t of [en, pt]) expect(copyOf(t).filter((text) => /\d/.test(text))).toEqual([]);
   });
 
   it('the hero says what the company does: real work, evidence, evolution', () => {
-    expect(site.hero.title.map(plain)).toEqual(['Trabalho real vira evidência.', 'Evidência vira evolução.']);
+    expect(en.hero.title.map(plain)).toEqual(['Real work becomes evidence.', 'Evidence becomes evolution.']);
+    expect(pt.hero.title.map(plain)).toEqual(['Trabalho real vira evidência.', 'Evidência vira evolução.']);
   });
 
   it('rich markers are balanced in every string', () => {
-    const raw: string[] = [];
-    const collect = (v: unknown) => {
-      if (typeof v === 'string') raw.push(v);
-      else if (Array.isArray(v)) v.forEach(collect);
-      else if (v && typeof v === 'object') Object.values(v).forEach(collect);
-    };
-    collect(rendered);
-    for (const text of raw) expect(plain(text)).not.toContain('*');
+    for (const t of [en, pt]) for (const text of rawStrings(t)) expect(plain(text)).not.toContain('*');
   });
 });

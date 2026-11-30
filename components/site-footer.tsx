@@ -1,7 +1,8 @@
-import { footer } from '@/content/ui';
+import type { Dictionary } from '@/content';
 import { Wordmark } from './wordmark';
 
-export function SiteFooter() {
+export function SiteFooter({ t }: { t: Dictionary }) {
+  const { footer } = t;
   return (
     <footer className="site-footer">
       <Wordmark className="wordmark" />

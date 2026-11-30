@@ -1,18 +1,18 @@
+import type { Dictionary } from '@/content';
 import { founders } from '@/content/founders';
-import { people } from '@/content/site';
-import { a11y } from '@/content/ui';
 import { Section } from './section';
 
-export function People() {
+export function People({ t }: { t: Dictionary }) {
+  const { people, a11y } = t;
   return (
-    <Section id="pessoas" title={people.title}>
+    <Section id="people" title={people.title}>
       <p className="lead-text">{people.intro}</p>
       <ul className="founders" aria-label={a11y.founders}>
         {founders.map((f) => (
           <li key={f.name} className="founder">
             <span className="founder-name">{f.name}</span>
             <span className="founder-role">
-              {f.role} · {f.area} ·{' '}
+              {f.role} · {people.areas[f.role]} ·{' '}
               <a href={`https://github.com/${f.github}`} aria-label={a11y.github(f.name, f.github)}>
                 @{f.github}
               </a>

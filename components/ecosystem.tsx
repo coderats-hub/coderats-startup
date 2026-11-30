@@ -1,10 +1,11 @@
-import { ecosystem } from '@/content/site';
+import type { Dictionary } from '@/content';
 import { Rich } from './rich';
 import { Section } from './section';
 
-export function Ecosystem() {
+export function Ecosystem({ t }: { t: Dictionary }) {
+  const { ecosystem } = t;
   return (
-    <Section id="ecossistema" title={ecosystem.title}>
+    <Section id="ecosystem" title={ecosystem.title}>
       <p className="lead-text">
         <Rich text={ecosystem.intro} />
       </p>

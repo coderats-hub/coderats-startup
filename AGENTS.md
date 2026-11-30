@@ -5,10 +5,13 @@ The CodeRats institutional website. Cross-repo rules live in the workspace `AGEN
 
 ## Repo rules
 
-1. **Copy is pt-BR and lives only in `content/`.** Components never hold text. Docs, code comments,
+1. **Copy is in English (default, `/`) and Portuguese (pt-BR, `/pt/`) and lives only in `content/`
+   (`en.ts`, `pt.ts`, one `Dictionary` type).** Every change goes into both languages in the same commit.
+   Components never hold text. Docs, code comments,
    commits, issues and PRs are in English (workspace `AGENTS.md` hard rule 11, coderats-workspace#11).
 2. **Never invent facts.** No customer numbers, achievements, partners, investments, certifications,
-   prices or plans. Founders appear with name and role only. `tests/content.test.ts` enforces a denylist;
+   prices or plans. Founders appear with name and role only. `tests/content.test.ts` enforces a denylist in
+   each language;
    extend it, never weaken it.
 3. **Spec tags matter.** Content marked `aberto` (undecided, e.g. voting rules) is never rendered.
    Brand content changes start in the workspace (`docs/product/brand.md`), then come here.
